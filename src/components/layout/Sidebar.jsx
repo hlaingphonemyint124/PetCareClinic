@@ -61,6 +61,7 @@ const NAV_BY_ROLE = {
       { icon: '🧾', label: 'Invoices', to: '/dashboard/admin/invoices' },
     ]},
     { section: 'Content', items: [
+      { icon: '🖼️', label: 'Customize Hero', to: '/dashboard/admin/hero' },
       { icon: '📝', label: 'Blog Posts', to: '/dashboard/admin/blog' },
       { icon: '⚙️', label: 'Settings', to: '/dashboard/admin/settings' },
     ]},

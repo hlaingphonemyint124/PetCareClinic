@@ -8,3 +8,5 @@ export { AdminUsers, AdminPets }                                                
 export { AdminServices, AdminSettings, AdminBlog }                                                     from './admin'
 export { AdminAppointments }                                                                            from './admin'
 export { AdminPayments }                                                                                from './admin'
+
+export { AdminHero } from './admin/AdminHero'

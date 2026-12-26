@@ -1,3 +1,4 @@
+import { useHero } from '../../lib/useHero'
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { GoldParticles, FloatingOrbs } from '../ui/Particles'
 import { MagneticButton } from '../ui/MagneticButton'
@@ -12,12 +13,6 @@ import { LOGO_URI } from '../../lib/logoData'
 // ─────────────────────────────────────────────────────────────
 //  BACKGROUND SLIDES
 // ─────────────────────────────────────────────────────────────
-const BG_SLIDES = [
-  'https://images.unsplash.com/photo-1587300003388-59208cc962cb?q=80&w=1800&fit=crop',
-  'https://images.unsplash.com/photo-1548767797-d8c844163c4a?q=80&w=1800&fit=crop',
-  'https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?q=80&w=1800&fit=crop',
-  'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=1800&fit=crop',
-]
 const BG_MS = 5500
 
 // ─────────────────────────────────────────────────────────────
@@ -43,19 +38,19 @@ const REVIEWS = [
 // ─────────────────────────────────────────────────────────────
 //  BACKGROUND SLIDESHOW
 // ─────────────────────────────────────────────────────────────
-function HeroBg({ current, onDotClick }) {
+function HeroBg({ slides, current, onDotClick }) {
   const t = useRef(null)
 
   const next = useCallback(() => {
     clearTimeout(t.current)
-    t.current = setTimeout(() => onDotClick((current + 1) % BG_SLIDES.length), BG_MS)
-  }, [current, onDotClick])
+    t.current = setTimeout(() => onDotClick((current + 1) % (slides.length || 1)), BG_MS)
+  }, [current, onDotClick, slides.length])
 
   useEffect(() => { next(); return () => clearTimeout(t.current) }, [current, next])
 
   return (
     <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-      {BG_SLIDES.map((url, i) => (
+      {slides.map((url, i) => (
         <div
           key={url}
           className="absolute inset-0 transition-opacity duration-[1200ms]"
@@ -315,6 +310,8 @@ function MobileCTA() {
 export default function Hero() {
   const [pet, setPet] = useState(PETS[0])
   const [bgSlide, setBgSlide] = useState(0)
+  const { hero } = useHero()
+  const slide = bgSlide < hero.images.length ? bgSlide : 0
 
   // Mouse tilt for hero card
   const cardRef = useRef(null)
@@ -358,7 +355,7 @@ export default function Hero() {
         aria-labelledby="hero-heading"
       >
         {/* ── Full-screen photo slideshow ── */}
-        <HeroBg current={bgSlide} onDotClick={setBgSlide} />
+        <HeroBg slides={hero.images} current={slide} onDotClick={setBgSlide} />
 
         {/* ── Main content ── */}
         <div className="relative z-10 flex-1 flex flex-col justify-center"
@@ -385,7 +382,7 @@ export default function Hero() {
                     <span className="relative inline-flex rounded-full h-2 w-2" style={{ background: '#C9A84C' }} />
                   </span>
                   <span className="text-[11px] font-bold tracking-wider uppercase" style={{ color: '#C9A84C' }}>
-                    Yangon's Premier Pet Clinic
+                    {hero.badge}
                   </span>
                 </motion.div>
 
@@ -395,10 +392,10 @@ export default function Hero() {
                   style={{ fontSize: 'clamp(2.6rem, 5.5vw, 5rem)' }}
                 >
                   {[
-                    { text: 'Your Pet',  delay: 0.06 },
-                    { text: 'Deserves', delay: 0.14 },
+                    { text: hero.line1, delay: 0.06 },
+                    { text: hero.line2, delay: 0.14 },
                   ].map(({ text, delay }) => (
-                    <motion.span key={text} className="block" style={{color:"var(--text-primary)"}}
+                    <motion.span key={delay} className="block" style={{color:"var(--text-primary)"}}
                       initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
                       transition={{ delay, duration: 0.55 }}>
                       {text}
@@ -407,12 +404,12 @@ export default function Hero() {
                   <motion.span className="block gradient-text italic"
                     initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.22, duration: 0.55 }}>
-                    Exceptional
+                    {hero.highlight}
                   </motion.span>
                   <motion.span className="block" style={{color:"var(--text-primary)"}}
                     initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.30, duration: 0.55 }}>
-                    Care & Love
+                    {hero.line3}
                   </motion.span>
                 </h1>
 
@@ -423,7 +420,7 @@ export default function Hero() {
                   initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.38, duration: 0.5 }}
                 >
-                  Trusted by 3,200+ Yangon families. From routine wellness to complex surgeries — every paw, whisker, and feather matters deeply to us.
+                  {hero.description}
                 </motion.p>
 
                 {/* CTAs */}
@@ -619,8 +616,8 @@ export default function Hero() {
 
         {/* ── Scroll down indicator + slide dots ── */}
         <ScrollDown
-          slideCount={BG_SLIDES.length}
-          currentSlide={bgSlide}
+          slideCount={hero.images.length}
+          currentSlide={slide}
           onDotClick={setBgSlide}
         />
       </section>

@@ -51,6 +51,7 @@ const AdminPets         = lazyExport(dashMod, 'AdminPets')
 const AdminServices     = lazyExport(dashMod, 'AdminServices')
 const AdminSettings     = lazyExport(dashMod, 'AdminSettings')
 const AdminBlog         = lazyExport(dashMod, 'AdminBlog')
+const AdminHero         = lazyExport(dashMod, 'AdminHero')
 const AdminAppointments = lazyExport(dashMod, 'AdminAppointments')
 const AdminPayments     = lazyExport(dashMod, 'AdminPayments')
 
@@ -137,6 +138,7 @@ function AppRoutesInner() {
         <Route path="/dashboard/admin/services"     element={P(['admin'], AdminServices)} />
         <Route path="/dashboard/admin/payments"     element={P(['admin'], AdminPayments)} />
         <Route path="/dashboard/admin/invoices"     element={P(['admin'], AdminPayments)} />
+        <Route path="/dashboard/admin/hero" element={P(['admin'], AdminHero)} />
         <Route path="/dashboard/admin/blog"         element={P(['admin'], AdminBlog)} />
         <Route path="/dashboard/admin/settings"     element={P(['admin'], AdminSettings)} />
 

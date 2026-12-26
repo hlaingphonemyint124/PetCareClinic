@@ -8,7 +8,7 @@ import {
 
 export function HomePage() {
   return (
-    <div className="min-h-screen bg-[#080f1c]">
+    <div className="min-h-screen bg-[var(--bg-1)]">
       <Navbar />
       <Hero />
       <ServicesSection />

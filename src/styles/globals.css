@@ -396,13 +396,13 @@ img {
 .modal-box-lg { max-width:900px; }
 
 /* Light theme */
-[data-theme="light"] { --gold:#94731c; --text-primary:#14213a; --text-muted:#4b5872; --text-faint:#66728a; --bg-1:#f6f7fb; --bg-2:#eef1f7; --bg-3:#e6eaf3;
+[data-theme="light"] { --text-rgb:20,33,58; --gold:#94731c; --text-primary:#14213a; --text-muted:#4b5872; --text-faint:#66728a; --bg-1:#f6f7fb; --bg-2:#eef1f7; --bg-3:#e6eaf3;
   --bg-card:#ffffff; --bg-input:#ffffff; --bg-hover:rgba(148,115,28,.08); --border-subtle:rgba(20,33,58,.11); --border-gold:rgba(148,115,28,.28);
   --glass-bg:rgba(255,255,255,.85); --glass-strong-bg:rgba(255,255,255,.97); --navbar-bg:rgba(255,255,255,.92); --card-rgb:255,255,255;
   --scrollbar-track:#eef1f7; --scrollbar-thumb:#c5cddd; --shadow-card:0 6px 24px rgba(20,33,58,.09); color-scheme:light; }
-[data-theme="dark"] { color-scheme:dark; }
+[data-theme="dark"] { color-scheme:dark; --text-rgb:232,228,217; }
 [data-theme="dark"]:not(html) { color:var(--text-primary); }
-[data-theme="light"] :is(.card,.glass,.modal-box) { background:#fff !important; border-color:var(--border-subtle); box-shadow:var(--shadow-card); }
+[data-theme="light"] :is(.card,.glass,.modal-box):not([data-theme="dark"] *) { background:#fff !important; border-color:var(--border-subtle); box-shadow:var(--shadow-card); }
 [data-theme="light"] :is(.form-input,.form-select,.form-textarea,.input,input,select,textarea):not([data-theme="dark"] *) { background-color:#fff; color:var(--text-primary); border-color:rgba(20,33,58,.18); }
 [data-theme="light"] .btn-ghost:not([data-theme="dark"] *) { border-color:rgba(20,33,58,.2); }
 [data-theme="light"] .btn-primary { color:#fff; }
@@ -430,3 +430,9 @@ img {
 }
 .stat-card { transition:transform .2s ease; }
 .stat-card:hover { transform:translateY(-3px); }
+
+/* Photos stay brighter on the light page */
+[data-theme="light"] [data-theme="dark"] img { filter:brightness(.8) !important; }
+
+/* Navbar stays solid over the dark hero in light mode */
+[data-theme="light"] nav.fixed { background:var(--navbar-bg) !important; }

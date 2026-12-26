@@ -152,7 +152,7 @@ function FAQItem({ faq, index, isOpen, onToggle }) {
 
         <h3
           className="flex-1 font-medium text-sm md:text-[15px] leading-snug transition-colors duration-200"
-          style={{ color: isOpen ? '#fff' : 'rgba(var(--text-rgb,232,228,217),0.8)' }}
+          style={{ color: isOpen ? 'var(--text-primary)' : 'rgba(var(--text-rgb,232,228,217),0.8)' }}
         >
           {faq.q}
         </h3>

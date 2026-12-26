@@ -302,7 +302,7 @@ export function FacilitiesSection() {
                     {/* Title */}
                     <h3
                       className="text-xs md:text-sm font-semibold mb-1 leading-tight"
-                      style={{ color: isActive ? '#fff' : 'var(--text-muted)' }}
+                      style={{ color: isActive ? 'var(--text-primary)' : 'var(--text-muted)' }}
                     >
                       {f.title}
                     </h3>
