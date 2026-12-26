@@ -52,7 +52,7 @@ function HeroBg({ slides, current, onDotClick }) {
     <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
       {slides.map((url, i) => (
         <div
-          key={url}
+          key={url + i}
           className="absolute inset-0 transition-opacity duration-[1200ms]"
           style={{ opacity: i === current ? 1 : 0 }}
         >
@@ -310,8 +310,9 @@ function MobileCTA() {
 export default function Hero() {
   const [pet, setPet] = useState(PETS[0])
   const [bgSlide, setBgSlide] = useState(0)
-  const { hero } = useHero()
-  const slide = bgSlide < hero.images.length ? bgSlide : 0
+  const { slides } = useHero()
+  const slide = bgSlide < slides.length ? bgSlide : 0
+  const hero = slides[slide]
 
   // Mouse tilt for hero card
   const cardRef = useRef(null)
@@ -355,7 +356,7 @@ export default function Hero() {
         aria-labelledby="hero-heading"
       >
         {/* ── Full-screen photo slideshow ── */}
-        <HeroBg slides={hero.images} current={slide} onDotClick={setBgSlide} />
+        <HeroBg slides={slides.map(s => s.image)} current={slide} onDotClick={setBgSlide} />
 
         {/* ── Main content ── */}
         <div className="relative z-10 flex-1 flex flex-col justify-center"
@@ -387,7 +388,7 @@ export default function Hero() {
                 </motion.div>
 
                 {/* Headline */}
-                <h1 id="hero-heading"
+                <h1 key={`title-${slide}`} id="hero-heading"
                   className="font-display leading-[1.03] mb-5"
                   style={{ fontSize: 'clamp(2.6rem, 5.5vw, 5rem)' }}
                 >
@@ -414,7 +415,7 @@ export default function Hero() {
                 </h1>
 
                 {/* Description */}
-                <motion.p
+                <motion.p key={`text-${slide}`}
                   className="text-base md:text-lg leading-relaxed mb-7"
                   style={{ color: 'var(--text-muted)', maxWidth: 460 }}
                   initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
@@ -616,7 +617,7 @@ export default function Hero() {
 
         {/* ── Scroll down indicator + slide dots ── */}
         <ScrollDown
-          slideCount={hero.images.length}
+          slideCount={slides.length}
           currentSlide={slide}
           onDotClick={setBgSlide}
         />
