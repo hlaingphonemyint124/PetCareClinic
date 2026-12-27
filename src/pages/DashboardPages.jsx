@@ -10,4 +10,5 @@ export { AdminAppointments }                                                    
 export { AdminPayments }                                                                                from './admin'
 
 export { AdminHero } from './admin/AdminHero'
-export { AdminMessages, AdminDoctors } from './admin/AdminInbox'
+export { AdminMessages } from './admin/AdminInbox'
+export { AdminDoctors } from './admin/AdminDoctors'
