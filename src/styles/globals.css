@@ -436,3 +436,35 @@ img {
 
 /* Navbar stays solid over the dark hero in light mode */
 [data-theme="light"] nav.fixed { background:var(--navbar-bg) !important; }
+
+/* Readability and keyboard focus */
+.text-\[8px\], .text-\[9px\], .text-\[10px\], .text-\[11px\] { font-size:12px !important; }
+:focus-visible { outline:2px solid var(--gold) !important; outline-offset:2px; }
+
+.steps { width:100%; height:6px; appearance:none; border:0; border-radius:9px; overflow:hidden; background:var(--border-subtle); }
+.steps::-webkit-progress-bar { background:var(--border-subtle); }
+.steps::-webkit-progress-value { background:var(--gold); transition:width .3s; }
+.steps::-moz-progress-bar { background:var(--gold); }
+.success-tick { width:88px; height:88px; margin:0 auto 20px; fill:none; stroke:var(--gold); stroke-width:3; stroke-linecap:round; }
+.success-tick circle { stroke-dasharray:151; animation:draw .6s ease both; }
+.success-tick path { stroke-dasharray:36; animation:draw .4s .45s ease both; }
+@keyframes draw { from { stroke-dashoffset:151 } }
+.offline-bar { position:fixed; inset:0 0 auto; z-index:200; padding:8px; text-align:center; font-size:13px; background:#b42345; color:#fff; }
+
+.quick-bar { display:none; }
+@media (max-width:767px) {
+  .quick-bar { display:grid; grid-template-columns:1fr 1fr; gap:10px; position:fixed; inset:auto 0 0 0; z-index:50; padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px)); background:var(--glass-strong-bg); border-top:1px solid var(--border-gold); }
+  body:has(.quick-bar) { padding-bottom:72px; }
+  /* Tables become stacked cards */
+  table.as-cards { min-width:0 !important; display:block; }
+  table.as-cards thead { display:none; }
+  table.as-cards tbody, table.as-cards tr, table.as-cards td { display:block; width:100%; }
+  table.as-cards tr { padding:10px 0; border-bottom:1px solid var(--border-subtle); }
+  table.as-cards td { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:5px 12px !important; text-align:right; border:0; }
+  table.as-cards td::before { content:attr(data-label); font-size:12px; opacity:.6; text-align:left; }
+  /* No endless decorative motion on phones */
+  .noise-overlay::before, .noise-overlay::after { animation:none !important; }
+  [class*="animate-"]:not(.animate-pulse):not(.animate-spin) { animation:none !important; }
+}
+
+html, body { overflow-x:clip; }

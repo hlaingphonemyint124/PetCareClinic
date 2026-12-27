@@ -26,7 +26,6 @@ function AuthGate() {
 
   return (
     <div className="min-h-screen noise-overlay relative overflow-hidden" style={{ background: 'var(--bg-1)' }}>
-      <GoldParticles count={16} />
       <Navbar />
       <div className="pt-28 pb-24 px-4 md:px-6 flex items-center justify-center min-h-screen">
         <motion.div
@@ -155,6 +154,7 @@ export function BookingPage() {
   const [form, setForm] = useState({ service: params.get('service') || '', vet: params.get('vet') || '', day: '', time: '', pet: '', note: '' })
   const [taken, setTaken] = useState([])
   const [busy, setBusy] = useState(false)
+  const [done, setDone] = useState(null)
   const set = patch => setForm(f => ({ ...f, ...patch }))
   const service = services.find(s => String(s.id) === String(form.service))
   const vet = vets.find(v => v.id === form.vet)
@@ -188,17 +188,32 @@ export function BookingPage() {
       loadTaken(); set({ time: '' })
       return toast.error(error.code === '23505' ? 'That time was just taken. Please pick another.' : 'Booking was not saved: ' + error.message)
     }
-    toast.success('Request sent. The clinic will confirm your appointment.')
-    navigate('/dashboard/owner/appointments')
+    setDone([['Service', service.name], ['Doctor', vet.name], ['Date', form.day], ['Time', `${form.time} (Yangon)`], ['Fee', `฿${service.price.toLocaleString()}`]])
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   if (!user) return <AuthGate />
+  if (done) return (
+    <div className="min-h-screen" style={{ background: 'var(--bg-1)' }}>
+      <Navbar />
+      <main className="max-w-md mx-auto px-4 pt-32 pb-20 text-center">
+        <svg viewBox="0 0 52 52" className="success-tick" aria-hidden="true"><circle cx="26" cy="26" r="24" /><path d="M15 27l7 7 15-16" /></svg>
+        <h1 className="font-display text-3xl mb-2">Request sent</h1>
+        <p className="mb-6 text-sm">It is pending until the clinic confirms it.</p>
+        <dl className="card text-left text-sm space-y-2 mb-6">
+          {done.map(([k, v]) => <div key={k} className="flex justify-between gap-4"><dt className="opacity-60">{k}</dt><dd className="text-right">{v}</dd></div>)}
+        </dl>
+        <button className="btn-primary w-full" onClick={() => navigate('/dashboard/owner/appointments')}>View my appointments</button>
+      </main>
+    </div>
+  )
   const chip = on => `${on ? 'btn-primary' : 'btn-ghost'} disabled:opacity-30`
   return (
     <div className="min-h-screen" style={{ background: 'var(--bg-1)' }}>
       <Navbar />
       <main className="max-w-2xl mx-auto px-4 pt-28 pb-20">
         <h1 className="font-display text-4xl text-center mb-8">Book an appointment</h1>
+        <progress className="steps" aria-label="Booking progress" max="4" value={[service, vet, form.time, form.pet].filter(Boolean).length} />
         <form onSubmit={submit} className="space-y-4">
           <section className="card space-y-3 fade-up">
             <label className="block text-sm font-semibold">1. Service

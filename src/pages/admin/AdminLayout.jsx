@@ -1,3 +1,4 @@
+import CountUp from '../../components/shared/CountUp'
 import { ThemeToggle } from '../../components/ui/ThemeToggle'
 import { motion } from 'framer-motion'
 import Sidebar from '../../components/layout/Sidebar'
@@ -60,7 +61,7 @@ export function PremiumStat({ icon, value, label, change, changeUp, color, delay
       <div className="relative z-10">
         <div className="w-10 h-10 rounded-xl flex items-center justify-center text-lg mb-4"
           style={{ background: c.bg, border: `1px solid ${c.border}` }}>{icon}</div>
-        <div className="font-display text-3xl text-white leading-none mb-1.5">{value}</div>
+        <div className="font-display text-3xl text-white leading-none mb-1.5"><CountUp value={value} /></div>
         <div className="text-white/35 text-xs font-medium mb-2">{label}</div>
         {change && (
           <div className={`flex items-center gap-1 text-xs font-medium ${changeUp ? 'text-[#C9A84C]' : 'text-red'}`}>

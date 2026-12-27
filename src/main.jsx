@@ -3,6 +3,8 @@ import { ThemeProvider } from './lib/ThemeContext'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
 import './styles/globals.css'
+import './lib/tableCards'
+import { MotionConfig } from 'framer-motion'
 
 // Always dark mode — set once on load
 document.documentElement.setAttribute('data-theme', localStorage.getItem('theme')
@@ -10,7 +12,9 @@ document.documentElement.setAttribute('data-theme', localStorage.getItem('theme'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <ThemeProvider><App /></ThemeProvider>
+    <MotionConfig reducedMotion="user" transition={{ duration: 0.3, ease: 'easeOut' }}>
+      <ThemeProvider><App /></ThemeProvider>
+    </MotionConfig>
   </React.StrictMode>
 )
 

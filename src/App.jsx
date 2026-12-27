@@ -1,3 +1,4 @@
+import Extras from './components/shared/Extras'
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { Suspense, lazy, useEffect } from 'react'
 import { Toaster } from 'react-hot-toast'
@@ -92,6 +93,7 @@ function AppRoutesInner() {
 
   return (
     <Suspense fallback={<LoadingScreen />}>
+      <Extras />
       <div key={pathname} className="page-in">
       <Routes>
         {/* Public */}
