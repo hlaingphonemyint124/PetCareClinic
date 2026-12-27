@@ -44,20 +44,15 @@ const FACILITIES = [
     icon: '⚕️',
     title: 'Sterile Surgery Suite',
     desc: 'HEPA-filtered operating theatre with full anaesthesia monitoring and recovery ward.',
-    detail: 'ISO-standard positive-pressure operating room with laminar airflow. Every procedure includes multi-parameter anaesthesia monitoring, warm-air patient warming, and a dedicated post-op recovery suite.',
+    detail: 'Positive-pressure operating room with laminar airflow. Every procedure includes multi-parameter anaesthesia monitoring, warm-air patient warming, and a dedicated post-op recovery suite.',
     color: 'amber',
-    stat: 'ISO-standard',
+    stat: 'Sterile',
     statLabel: 'Operating room',
     image: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?q=80&w=1200&fit=crop',
   },
 ]
 
-const AWARDS = [
-  { icon: '🏆', label: 'Best Vet Clinic',  sub: 'Myanmar 2024' },
-  { icon: '🎖',  label: 'ISO 9001:2015',   sub: 'Certified'    },
-  { icon: '🌟', label: 'AAHA Accredited',  sub: 'Hospital'     },
-  { icon: '💚', label: 'Green Clinic',     sub: 'Eco-Friendly' },
-]
+const AWARDS = [] // add only certifications the clinic actually holds
 
 const SLIDE_MS = 5000
 

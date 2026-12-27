@@ -454,8 +454,6 @@ export default function Hero() {
                   transition={{ delay: 0.52 }}
                 >
                   {[
-                    { icon: <Shield size={11} />,   label: 'ISO Certified' },
-                    { icon: <Star size={11} />,     label: 'Best Clinic 2024' },
                     { icon: <Clock size={11} />,    label: '24/7 Emergency' },
                     { icon: <Activity size={11} />, label: 'In-House Lab' },
                   ].map(b => (
@@ -466,150 +464,8 @@ export default function Hero() {
                     </div>
                   ))}
                 </motion.div>
-
-                {/* Review ticker */}
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.60 }}
-                >
-                  <ReviewTicker />
-                </motion.div>
               </div>
 
-              {/* ══════════════════════════════
-                  RIGHT — desktop only
-              ══════════════════════════════ */}
-              <motion.div
-                className="hidden lg:flex flex-col gap-2.5"
-                initial={{ opacity: 0, x: 32 }} animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.2, duration: 0.6 }}
-              >
-                {/* Main tilt card */}
-                <TiltCard
-                  className="glass rounded-3xl p-5 overflow-hidden relative"
-                  style={{ background: 'var(--bg-card)', border: '1px solid var(--border-gold)' }}
-                >
-                  {/* Ambient tinted bg */}
-                  <div className="absolute inset-0 pointer-events-none transition-all duration-700 rounded-3xl"
-                    style={{ background: `radial-gradient(ellipse at 80% 0%, ${pet.bg} 0%, transparent 65%)` }}
-                  />
-
-                  {/* Clinic header */}
-                  <div className="flex items-center justify-between mb-4 relative z-10">
-                    <div className="flex items-center gap-2.5">
-                      <img src={LOGO_URI} alt="Mingalar Pet Clinic"
-                        className="w-9 h-9 object-contain flex-shrink-0"
-                        style={{ filter: 'drop-shadow(0 0 6px rgba(201,168,76,0.45))' }}
-                      />
-                      <div>
-                        <p className="font-display text-sm leading-none mb-0.5" style={{color:"var(--text-primary)"}}>
-                          Mingalar Pet Clinic
-                        </p>
-                        <p className="text-[10px]" style={{ color: 'var(--text-faint)' }}>
-                          Pyay Road · Est. 2010
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-1.5 rounded-full px-3 py-1.5 flex-shrink-0"
-                      style={{ background: 'rgba(201,168,76,0.08)', border: '1px solid rgba(201,168,76,0.22)' }}>
-                      <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#C9A84C' }} />
-                      <span className="text-[10px] font-semibold" style={{ color: '#C9A84C' }}>Open Now</span>
-                    </div>
-                  </div>
-
-                  {/* Pet selector */}
-                  <div className="grid grid-cols-4 gap-2 mb-4 relative z-10">
-                    {PETS.map((p, i) => {
-                      const active = p.id === pet.id
-                      return (
-                        <motion.button key={p.id} type="button"
-                          onClick={() => setPet(p)}
-                          className="rounded-xl p-2.5 text-center transition-all duration-300"
-                          style={{
-                            background: active ? p.bg : 'var(--bg-hover)',
-                            border: `1.5px solid ${active ? p.border : 'var(--border-subtle)'}`,
-                            boxShadow: active ? `0 0 16px ${p.bg}` : 'none',
-                          }}
-                          whileHover={{ scale: 1.05, y: -2 }}
-                          whileTap={{ scale: 0.96 }}
-                          initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: 0.36 + i * 0.06 }}
-                          aria-pressed={active}
-                          aria-label={`${p.label} specialist`}
-                        >
-                          <div className="text-xl mb-1">{p.emoji}</div>
-                          <div className="text-[10px] font-medium transition-colors duration-300"
-                            style={{ color: active ? p.accent : 'var(--text-faint)' }}>
-                            {p.label}
-                          </div>
-                        </motion.button>
-                      )
-                    })}
-                  </div>
-
-                  {/* Stat pills */}
-                  <div className="grid grid-cols-3 gap-2 relative z-10">
-                    {[
-                      { val: '3,200+', label: 'Pets / year',  color: '#C9A84C' },
-                      { val: '12',     label: 'Expert vets',  color: '#e8c870' },
-                      { val: '98%',    label: 'Satisfaction', color: '#b48aff' },
-                    ].map(s => (
-                      <div key={s.label} className="glass rounded-xl p-2.5 text-center"
-                        style={{ border: '1px solid var(--border-subtle)' }}>
-                        <p className="font-display text-lg font-bold mb-0.5" style={{ color: s.color }}>{s.val}</p>
-                        <p className="text-[10px]" style={{ color: 'var(--text-faint)' }}>{s.label}</p>
-                      </div>
-                    ))}
-                  </div>
-                </TiltCard>
-
-                {/* Dynamic vet card */}
-                <VetCard pet={pet} />
-
-                {/* Live count */}
-                <motion.div className="glass rounded-2xl px-4 py-3 flex items-center gap-3"
-                  style={{ border: '1px solid rgba(201,168,76,0.1)' }}
-                  initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.78 }}
-                >
-                  <Heart size={14} className="animate-pulse flex-shrink-0" style={{ color: '#C9A84C' }} />
-                  <p className="flex-1 text-xs" style={{ color: 'var(--text-muted)' }}>
-                    Treating{' '}
-                    <span className="font-bold" style={{ color: '#C9A84C' }}>7 pets</span>
-                    {' '}in clinic right now
-                  </p>
-                  <Link to="/booking"
-                    className="text-xs font-semibold flex items-center gap-1 flex-shrink-0 transition-colors"
-                    style={{ color: '#C9A84C' }}
-                    onMouseEnter={e => { e.currentTarget.style.color = '#fff' }}
-                    onMouseLeave={e => { e.currentTarget.style.color = '#C9A84C' }}
-                  >
-                    Book <ArrowRight size={11} />
-                  </Link>
-                </motion.div>
-
-                {/* Next slot */}
-                <motion.div className="glass rounded-2xl px-4 py-3.5 flex items-center gap-3"
-                  style={{ border: '1px solid rgba(201,168,76,0.1)' }}
-                  initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.86 }}
-                >
-                  <div className="w-9 h-9 rounded-xl flex items-center justify-center text-base flex-shrink-0"
-                    style={{ background: 'rgba(201,168,76,0.08)', border: '1px solid rgba(201,168,76,0.18)' }}>
-                    📅
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs font-semibold" style={{color:"var(--text-primary)"}}>Next available slot</p>
-                    <p className="text-[11px] mt-0.5" style={{ color: 'var(--text-faint)' }}>
-                      Today · 2:30 PM with {pet.vet}
-                    </p>
-                  </div>
-                  <Link to="/booking"
-                    className="btn-primary text-xs px-4 py-2 flex items-center gap-1.5 flex-shrink-0">
-                    Book <ChevronRight size={11} />
-                  </Link>
-                </motion.div>
-              </motion.div>
             </div>
 
           </div>
@@ -622,9 +478,6 @@ export default function Hero() {
           onDotClick={setBgSlide}
         />
       </section>
-
-      {/* Mobile sticky CTA */}
-      <MobileCTA />
     </>
   )
 }

@@ -1,96 +1,51 @@
-import { motion } from 'framer-motion'
-import Navbar from '../../components/layout/Navbar'
+import { useState } from 'react'
 import toast from 'react-hot-toast'
+import Navbar from '../../components/layout/Navbar'
+import { Footer } from '../../components/public/page-sections'
+import { supabase } from '../../lib/supabase'
+
+const EMPTY = { name: '', email: '', subject: 'General enquiry', message: '' }
+const INFO = [
+  ['Address', 'No. 45, Pyay Road, Kamayut Township, Yangon'],
+  ['Phone', 'General 09-111-22222 · Emergency 09-111-99999'],
+  ['Email', 'info@mingalarpetclinic.com'],
+  ['Hours', 'Mon–Fri 8:00–20:00 · Sat–Sun 9:00–18:00'],
+]
 
 export function ContactPage() {
+  const [form, setForm] = useState(EMPTY)
+  const [busy, setBusy] = useState(false)
+  const field = key => ({ value: form[key], required: true, onChange: e => setForm({ ...form, [key]: e.target.value }) })
+  const send = async e => {
+    e.preventDefault()
+    setBusy(true)
+    const { error } = await supabase.from('contact_messages').insert(form)
+    setBusy(false)
+    if (error) return toast.error('Your message was not sent. Please call us instead.')
+    setForm(EMPTY)
+    toast.success('Message sent. We will reply by email.')
+  }
   return (
-    <div className="min-h-screen" style={{background:'var(--bg-1)'}}>
+    <div className="min-h-screen" style={{ background: 'var(--bg-1)' }}>
       <Navbar />
-      <div className="pt-28 pb-24 px-6">
-        <div className="max-w-5xl mx-auto">
-          <motion.div className="text-center mb-14" initial={{opacity:0,y:30}} animate={{opacity:1,y:0}}>
-            <div className="text-xs font-bold tracking-[0.2em] uppercase mb-4" style={{color:'#C9A84C'}}>Get In Touch</div>
-            <h1 className="font-display text-5xl text-[var(--text-primary)] mb-4">
-              Contact <span style={{color:'#C9A84C'}}>Us</span>
-            </h1>
-            <p className="text-sm" style={{color: 'var(--text-muted)'}}>We'd love to hear from you. Reach out anytime.</p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Form */}
-            <motion.div initial={{opacity:0,x:-20}} animate={{opacity:1,x:0}} transition={{delay:0.1}}>
-              <h2 className="font-display text-2xl text-[var(--text-primary)] mb-6">Send a Message</h2>
-              <div className="grid grid-cols-2 gap-4 mb-4">
-                <div>
-                  <label className="text-xs font-semibold mb-1.5 block" style={{color: 'var(--text-muted)'}}>Your Name</label>
-                  <input className="form-input" placeholder="Ko Kyaw Zin" />
-                </div>
-                <div>
-                  <label className="text-xs font-semibold mb-1.5 block" style={{color: 'var(--text-muted)'}}>Email</label>
-                  <input className="form-input" type="email" placeholder="you@email.com" />
-                </div>
-              </div>
-              <div className="mb-4">
-                <label className="text-xs font-semibold mb-1.5 block" style={{color: 'var(--text-muted)'}}>Subject</label>
-                <select className="form-select">
-                  <option>General Inquiry</option>
-                  <option>Appointment</option>
-                  <option>Medical Records</option>
-                  <option>Billing</option>
-                  <option>Emergency</option>
-                </select>
-              </div>
-              <div className="mb-6">
-                <label className="text-xs font-semibold mb-1.5 block" style={{color: 'var(--text-muted)'}}>Message</label>
-                <textarea className="form-textarea" rows={5} placeholder="How can we help?" />
-              </div>
-              <button className="btn-primary w-full justify-center py-3.5"
-                onClick={() => toast.success("Message sent! We'll reply within 24 hours.")}>
-                Send Message →
-              </button>
-            </motion.div>
-
-            {/* Info */}
-            <motion.div initial={{opacity:0,x:20}} animate={{opacity:1,x:0}} transition={{delay:0.2}}>
-              <h2 className="font-display text-2xl text-[var(--text-primary)] mb-6">Visit Us</h2>
-              {/* Map placeholder */}
-              <div className="rounded-2xl h-52 flex items-center justify-center mb-6 overflow-hidden relative"
-                style={{background: 'var(--bg-card)',border:'1px solid rgba(201,168,76,0.15)'}}>
-                <div className="text-center">
-                  <div className="text-5xl mb-2">🗺️</div>
-                  <div className="text-xs font-semibold" style={{color:'rgba(201,168,76,0.6)'}}>No. 45, Pyay Road, Kamayut</div>
-                  <div className="text-xs mt-1" style={{color: 'var(--text-muted)'}}>Yangon, Myanmar</div>
-                </div>
-              </div>
-              <div className="space-y-3">
-                {[
-                  ['📍','Address','No. 45, Pyay Road, Kamayut Township\nYangon, Myanmar'],
-                  ['📞','Phone','General: 09-111-22222\nEmergency (24/7): 09-111-99999'],
-                  ['✉️','Email','info@mingalarpetclinic.com'],
-                  ['🕐','Hours','Mon–Fri: 8:00–20:00 · Sat–Sun: 9:00–18:00'],
-                ].map(([icon,title,detail]) => (
-                  <div key={title} className="flex gap-4 p-4 rounded-xl"
-                    style={{background: 'var(--bg-card)',border:'1px solid rgba(201,168,76,0.12)'}}>
-                    <span className="text-xl flex-shrink-0 mt-0.5">{icon}</span>
-                    <div>
-                      <div className="font-semibold text-[var(--text-primary)] text-sm mb-1">{title}</div>
-                      <div className="text-xs whitespace-pre-line leading-relaxed" style={{color: 'var(--text-muted)'}}>{detail}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
+      <main className="max-w-5xl mx-auto px-4 pt-28 pb-20">
+        <h1 className="font-display text-4xl sm:text-5xl text-center mb-10">Contact us</h1>
+        <div className="grid gap-5 md:grid-cols-5">
+          <form onSubmit={send} className="card md:col-span-3 space-y-3 fade-up">
+            <input className="form-input" aria-label="Your name" placeholder="Your name" maxLength={100} {...field('name')} />
+            <input className="form-input" type="email" aria-label="Email" placeholder="Email" maxLength={150} {...field('email')} />
+            <select className="form-select" aria-label="Subject" {...field('subject')}>
+              {['General enquiry', 'Appointment', 'Billing', 'Feedback'].map(s => <option key={s}>{s}</option>)}
+            </select>
+            <textarea className="form-textarea" rows={5} aria-label="Message" placeholder="How can we help?" maxLength={2000} {...field('message')} />
+            <button className="btn-primary w-full" disabled={busy}>{busy ? 'Sending…' : 'Send message'}</button>
+          </form>
+          <div className="md:col-span-2 space-y-3">
+            {INFO.map(([k, v]) => <div key={k} className="card fade-up"><h2 className="font-semibold text-sm">{k}</h2><p className="text-sm break-words" style={{ color: 'var(--text-muted)' }}>{v}</p></div>)}
           </div>
-
-          {/* Emergency banner */}
-          <motion.div className="mt-14 p-6 rounded-2xl text-center" initial={{opacity:0}} whileInView={{opacity:1}} viewport={{once:true}}
-            style={{background:'linear-gradient(135deg,rgba(201,168,76,0.1) 0%,rgba(77,130,201,0.06) 100%)',border:'1px solid rgba(201,168,76,0.2)'}}>
-            <span className="text-2xl mr-3">🚑</span>
-            <span className="font-display text-lg text-[var(--text-primary)]">Pet Emergency? </span>
-            <a href="tel:+95911199999" className="font-bold hover:underline" style={{color:'#C9A84C'}}>Call 09-111-99999 now — we're here 24/7</a>
-          </motion.div>
         </div>
-      </div>
+      </main>
+      <Footer />
     </div>
   )
 }

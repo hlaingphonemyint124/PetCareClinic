@@ -93,7 +93,7 @@ export function ServicesPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <button type="button" className="btn-ghost" onClick={() => setOpen(s)}>Details</button>
-                  <Link to="/booking" className="btn-primary">Book</Link>
+                  <Link to={`/booking?service=${s.id}`} className="btn-primary">Book</Link>
                 </div>
               </div>
             </motion.article>
@@ -128,7 +128,7 @@ export function ServicesPage() {
                   <span className="font-display text-2xl" style={gold}>{baht(open.price)}</span>
                   <span className="text-sm" style={muted}>About {open.duration}</span>
                 </p>
-                <Link to="/booking" className="btn-primary w-full">Book appointment</Link>
+                <Link to={`/booking?service=${open.id}`} className="btn-primary w-full">Book appointment</Link>
               </div>
             </motion.div>
           </motion.div>

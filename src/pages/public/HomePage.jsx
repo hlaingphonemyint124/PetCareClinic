@@ -1,3 +1,4 @@
+import Doctors from '../../components/public/Doctors'
 import Navbar from '../../components/layout/Navbar'
 import Hero from '../../components/public/Hero'
 import {
@@ -12,9 +13,11 @@ export function HomePage() {
       <Navbar />
       <Hero />
       <ServicesSection />
-      <VetsSection />
+      <section className="py-16 sm:py-24">
+        <h2 className="font-display text-3xl sm:text-5xl text-center mb-10">Meet our veterinarians</h2>
+        <Doctors />
+      </section>
       <FacilitiesSection />
-      <TestimonialsSection />
       <BlogSection />
       <FAQSection />
       <LocationSection />

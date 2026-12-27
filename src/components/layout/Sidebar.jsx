@@ -62,6 +62,8 @@ const NAV_BY_ROLE = {
     ]},
     { section: 'Content', items: [
       { icon: '🖼️', label: 'Customize Hero', to: '/dashboard/admin/hero' },
+      { icon: '✉️', label: 'Messages', to: '/dashboard/admin/messages' },
+      { icon: '🩺', label: 'Doctor Profiles', to: '/dashboard/admin/doctors' },
       { icon: '📝', label: 'Blog Posts', to: '/dashboard/admin/blog' },
       { icon: '⚙️', label: 'Settings', to: '/dashboard/admin/settings' },
     ]},
