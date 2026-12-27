@@ -108,7 +108,7 @@ export function BlogDetailPage() {
       <Navbar />
 
       {/* ── Hero ── */}
-      <div data-theme="dark" className={`relative overflow-hidden ${banner ? 'h-[60vh] min-h-[380px]' : 'h-80'}`}>
+      <div data-theme="dark" className={`relative overflow-hidden flex flex-col justify-between gap-8 pt-24 ${banner ? 'min-h-[60vh]' : ''}`}>
         {banner && <img
           src={banner}
           alt={post.title}
@@ -136,11 +136,11 @@ export function BlogDetailPage() {
           initial={{ opacity: 0, x: -16 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.2 }}
-          className="absolute top-28 left-6 md:left-10"
+          className="relative z-20 self-start px-6 md:px-10"
         >
           <button
             type="button"
-            onClick={() => navigate(-1)}
+            onClick={() => (window.history.state?.idx > 0 ? navigate(-1) : navigate('/blog'))}
             className="flex items-center gap-2 px-4 py-2 rounded-full text-sm transition-all duration-200"
             style={{
               background: 'var(--bg-card)',
@@ -156,7 +156,7 @@ export function BlogDetailPage() {
         </motion.div>
 
         {/* Hero content */}
-        <div className="absolute bottom-0 inset-x-0 px-6 md:px-10 pb-10 max-w-4xl mx-auto">
+        <div className="relative z-10 w-full px-6 md:px-10 pb-8 max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}

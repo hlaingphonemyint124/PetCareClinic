@@ -1,3 +1,4 @@
+import HeaderInbox from '../../components/shared/HeaderInbox'
 import CountUp from '../../components/shared/CountUp'
 import { ThemeToggle } from '../../components/ui/ThemeToggle'
 import { motion } from 'framer-motion'
@@ -16,18 +17,8 @@ export function AdminLayout({ title, subtitle, children, action }) {
             {subtitle && <p className="text-white/25 text-xs mt-0.5">{subtitle}</p>}
           </div>
           <div className="flex items-center gap-2.5">
-            <div className="hidden md:flex items-center gap-2 rounded-xl px-3 py-2 text-xs text-white/25 border bg-transparent">
-              <span>🔍</span>
-              <input className="bg-transparent outline-none w-32 placeholder:text-white/15 text-white/70" placeholder="Search anything..." />
-              <span className="text-white/10 text-[10px] border border-white/10 rounded px-1 py-0.5">⌘K</span>
-            </div>
             <ThemeToggle />
-            <button className="w-9 h-9 rounded-xl border bg-transparent flex items-center justify-center text-sm hover:border-white/10 hover:bg-white/5 transition-all relative"
-              onClick={() => toast('3 new notifications')}>
-              🔔
-              <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full animate-pulse" style={{background:'#C9A84C'}} />
-            </button>
-            <button className="w-9 h-9 rounded-xl border bg-transparent flex items-center justify-center text-sm hover:border-white/10 transition-all">📤</button>
+            <HeaderInbox />
             {action && <div>{action}</div>}
           </div>
         </header>

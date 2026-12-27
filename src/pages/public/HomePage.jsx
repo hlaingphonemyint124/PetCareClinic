@@ -22,7 +22,7 @@ export function HomePage() {
       <LazySection>
         <section className="py-16 sm:py-24">
           <h2 className="font-display text-3xl sm:text-5xl text-center mb-10">Meet our veterinarians</h2>
-          <Doctors />
+          <Doctors row />
         </section>
       </LazySection>
       <LazySection><Facilities /></LazySection>
