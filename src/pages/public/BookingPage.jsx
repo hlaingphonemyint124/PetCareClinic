@@ -213,6 +213,7 @@ export function BookingPage() {
     <div className="min-h-screen" style={{ background: 'var(--bg-1)' }}>
       <Navbar />
       <main className="max-w-2xl mx-auto px-4 pt-28 pb-20">
+        <button type="button" className="btn-ghost mb-4" onClick={() => (window.history.state?.idx > 0 ? navigate(-1) : navigate('/dashboard/owner'))}>← Back</button>
         <h1 className="font-display text-4xl text-center mb-8">Book an appointment</h1>
         <progress className="steps" aria-label="Booking progress" max="4" value={[service, vet, form.time, form.pet].filter(Boolean).length} />
         <form onSubmit={submit} className="space-y-4">

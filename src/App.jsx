@@ -54,6 +54,7 @@ const AdminSettings     = lazyExport(dashMod, 'AdminSettings')
 const AdminBlog         = lazyExport(dashMod, 'AdminBlog')
 const AdminHero         = lazyExport(dashMod, 'AdminHero')
 const AdminMessages = lazyExport(dashMod, 'AdminMessages')
+const AccountSettings = lazyExport(dashMod, 'AccountSettings')
 const ReceptionCustomers = lazyExport(dashMod, 'ReceptionCustomers')
 const ReceptionWalkins = lazyExport(dashMod, 'ReceptionWalkins')
 const ReceptionAppointments = lazyExport(dashMod, 'ReceptionAppointments')
@@ -115,6 +116,7 @@ function AppRoutesInner() {
         <Route path="/portals"  element={<PortalSelectPage />} />
 
         {/* Owner */}
+        <Route path="/dashboard/settings" element={P(['owner', 'vet', 'receptionist', 'admin'], AccountSettings)} />
         <Route path="/dashboard/owner"              element={P(['owner'], OwnerDashboard)} />
         <Route path="/dashboard/owner/pets"         element={P(['owner'], OwnerPets)} />
         <Route path="/dashboard/owner/records"      element={P(['owner'], OwnerRecords)} />

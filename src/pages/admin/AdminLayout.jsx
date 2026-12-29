@@ -1,3 +1,4 @@
+import { ProfileMenu } from '../../components/shared/HeaderMenus'
 import HeaderInbox from '../../components/shared/HeaderInbox'
 import CountUp from '../../components/shared/CountUp'
 import { ThemeToggle } from '../../components/ui/ThemeToggle'
@@ -19,6 +20,7 @@ export function AdminLayout({ title, subtitle, children, action }) {
           <div className="flex items-center gap-2.5">
             <ThemeToggle />
             <HeaderInbox />
+            <ProfileMenu />
             {action && <div>{action}</div>}
           </div>
         </header>

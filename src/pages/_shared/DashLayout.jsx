@@ -1,3 +1,4 @@
+import { Notifications, ProfileMenu } from '../../components/shared/HeaderMenus'
 import Sidebar from '../../components/layout/Sidebar'
 import { ThemeToggle } from '../../components/ui/ThemeToggle'
 
@@ -12,7 +13,7 @@ export function DashLayout({ title, subtitle, children }) {
             <h1 className="font-semibold text-sm truncate" style={{ color: 'var(--text-primary)' }}>{title}</h1>
             {subtitle && <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{subtitle}</p>}
           </div>
-          <ThemeToggle />
+          <div className="flex gap-2"><ThemeToggle /><Notifications /><ProfileMenu /></div>
         </header>
         <main className="page-in flex-1 overflow-y-auto p-4 sm:p-6">{children}</main>
       </div>
