@@ -38,7 +38,7 @@ export const AdminAppointments = () => <Crud key="appts" title="Appointments" no
   F('room', 'Room'), F('notes', 'Notes'),
 ]} />
 
-const money = [
+export const money = [
   F('invoice_number', 'Invoice no.', { list: true, sample: 'INV-1001' }),
   F('user_id', 'Client', { list: true, required: true, csv: 'client_email', sample: 'kyawzin@petowner.com', ref: person(u => u.role === 'owner') }),
   F('subtotal', 'Subtotal (฿)', { type: 'number', required: true, fallback: 0, sample: 500 }),
@@ -48,7 +48,7 @@ const money = [
   F('payment_method', 'Method', { list: true, options: ['cash', 'card', 'qr', 'transfer', 'insurance'], sample: 'cash' }),
   F('notes', 'Notes', { sample: 'Example row, delete before importing' }),
 ]
-const total = v => ({ ...v,
+export const total = v => ({ ...v,
   invoice_number: v.invoice_number || `INV-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
   total_amount: Math.max(0, Math.round((v.subtotal + v.tax_amount - v.discount) * 100) / 100) })
 const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))

@@ -54,6 +54,9 @@ const AdminSettings     = lazyExport(dashMod, 'AdminSettings')
 const AdminBlog         = lazyExport(dashMod, 'AdminBlog')
 const AdminHero         = lazyExport(dashMod, 'AdminHero')
 const AdminMessages = lazyExport(dashMod, 'AdminMessages')
+const ReceptionCustomers = lazyExport(dashMod, 'ReceptionCustomers')
+const ReceptionWalkins = lazyExport(dashMod, 'ReceptionWalkins')
+const ReceptionAppointments = lazyExport(dashMod, 'ReceptionAppointments')
 const AdminVets = lazyExport(dashMod, 'AdminVets')
 const AdminInvoices = lazyExport(dashMod, 'AdminInvoices')
 const AdminDoctors  = lazyExport(dashMod, 'AdminDoctors')
@@ -130,9 +133,9 @@ function AppRoutesInner() {
         {/* Reception */}
         <Route path="/dashboard/reception"              element={P(['receptionist'], ReceptionDashboard)} />
         <Route path="/dashboard/reception/queue"        element={P(['receptionist'], ReceptionQueue)} />
-        <Route path="/dashboard/reception/appointments" element={P(['receptionist'], ReceptionDashboard)} />
-        <Route path="/dashboard/reception/walkins"      element={P(['receptionist'], ReceptionDashboard)} />
-        <Route path="/dashboard/reception/customers"    element={P(['receptionist'], ReceptionDashboard)} />
+        <Route path="/dashboard/reception/appointments" element={P(['receptionist'], ReceptionAppointments)} />
+        <Route path="/dashboard/reception/walkins"      element={P(['receptionist'], ReceptionWalkins)} />
+        <Route path="/dashboard/reception/customers"    element={P(['receptionist'], ReceptionCustomers)} />
         <Route path="/dashboard/reception/invoices"     element={P(['receptionist'], ReceptionInvoices)} />
 
         {/* Admin */}

@@ -2,7 +2,7 @@
  * DashboardPages.jsx — barrel re-export
  */
 export { VetDashboard, VetSchedule, VetPatients, VetMedicalRecords, VetPrescriptions, VetLabResults } from './vet/VetPanel'
-export { ReceptionDashboard, ReceptionQueue, ReceptionInvoices }                                       from './reception'
+export { ReceptionDashboard, ReceptionQueue, ReceptionAppointments, ReceptionWalkins, ReceptionCustomers, ReceptionInvoices } from './reception/ReceptionPanel'
 export { AdminDashboard }                                                                               from './admin'
 export { AdminServices, AdminSettings, AdminBlog }                                                     from './admin'
 
