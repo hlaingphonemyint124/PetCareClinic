@@ -22,6 +22,8 @@ const ContactPage = lazyExport(() => import('./pages/public/ContactPage'), 'Cont
 const BookingPage = lazyExport(() => import('./pages/public/BookingPage'), 'BookingPage')
 const LoginPage = lazyExport(() => import('./pages/public/LoginPage'), 'LoginPage')
 const RegisterPage = lazyExport(() => import('./pages/public/RegisterPage'), 'RegisterPage')
+const ForgotPasswordPage = lazyExport(() => import('./pages/public/PasswordPages'), 'ForgotPasswordPage')
+const ResetPasswordPage = lazyExport(() => import('./pages/public/PasswordPages'), 'ResetPasswordPage')
 const PortalSelectPage = () => <Navigate to="/login" replace />
 
 // We call import() once per file so the module is only fetched twice max.
@@ -155,6 +157,8 @@ function AppRoutesInner() {
         <Route path="/dashboard/admin/blog"         element={P(['admin'], AdminBlog)} />
         <Route path="/dashboard/admin/settings"     element={P(['admin'], AdminSettings)} />
 
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       </div>

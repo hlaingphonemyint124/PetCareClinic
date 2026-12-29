@@ -4,10 +4,10 @@
 
 | Role          | Email                              | Password              | Dashboard                 |
 |---------------|------------------------------------|-----------------------|---------------------------|
-| Admin         | admin@mingalarpetclinic.com        | Mingalar@Admin2026    | /dashboard/admin          |
-| Veterinarian  | htetaung@mingalarpetclinic.com     | Mingalar@Vet2026      | /dashboard/vet            |
-| Receptionist  | eiphyu@mingalarpetclinic.com       | Mingalar@Rec2026      | /dashboard/reception      |
-| Pet Owner     | kyawzin@petowner.com               | Mingalar@Owner2026    | /dashboard/owner          |
+| Admin         | admin@mingalarpetclinic.com        | <your-password>    | /dashboard/admin          |
+| Veterinarian  | htetaung@mingalarpetclinic.com     | <your-password>      | /dashboard/vet            |
+| Receptionist  | eiphyu@mingalarpetclinic.com       | <your-password>      | /dashboard/reception      |
+| Pet Owner     | kyawzin@petowner.com               | <your-password>    | /dashboard/owner          |
 
 ## Setup Steps
 
@@ -23,7 +23,7 @@ Or use the Supabase CLI:
 ```bash
 supabase auth admin create-user \
   --email admin@mingalarpetclinic.com \
-  --password 'Mingalar@Admin2026' \
+  --password '<your-password>' \
   --user-metadata '{"name":"Admin Thida","role":"admin"}'
 ```
 

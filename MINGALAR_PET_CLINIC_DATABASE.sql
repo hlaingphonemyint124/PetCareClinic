@@ -649,10 +649,10 @@ end $seed$;
 -- ================================================================
 --
 -- PASSWORDS:
---   admin@mingalarpetclinic.com    → Mingalar@Admin2026
---   htetaung@mingalarpetclinic.com → Mingalar@Vet2026
---   eiphyu@mingalarpetclinic.com   → Mingalar@Rec2026
---   kyawzin@petowner.com           → Mingalar@Owner2026
+--   admin@mingalarpetclinic.com    → <your-password>
+--   htetaung@mingalarpetclinic.com → <your-password>
+--   eiphyu@mingalarpetclinic.com   → <your-password>
+--   kyawzin@petowner.com           → <your-password>
 --
 -- NOTE: The 4 UUIDs above match your existing Supabase Auth users.
 -- If you have DELETED those auth users and re-created them, their

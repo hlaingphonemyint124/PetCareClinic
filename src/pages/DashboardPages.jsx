@@ -3,7 +3,7 @@
  */
 export { VetDashboard, VetSchedule, VetPatients, VetMedicalRecords, VetPrescriptions, VetLabResults } from './vet/VetPanel'
 export { ReceptionDashboard, ReceptionQueue, ReceptionAppointments, ReceptionWalkins, ReceptionCustomers, ReceptionInvoices } from './reception/ReceptionPanel'
-export { AdminDashboard }                                                                               from './admin'
+export { AdminDashboard } from './admin/Overview'
 export { AdminServices, AdminSettings, AdminBlog }                                                     from './admin'
 
 export { AdminHero } from './admin/AdminHero'

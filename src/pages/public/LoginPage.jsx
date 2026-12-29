@@ -16,7 +16,8 @@ export function LoginPage() {
   const { login, getDashboardPath, user } = useApp()
   const navigate  = useNavigate()
   const location  = useLocation()
-  const redirectTo = new URLSearchParams(location.search).get('redirect') || null
+  const requested  = new URLSearchParams(location.search).get('redirect') || null
+  const redirectTo = /^\/(?![\/\\])[^\\\t\n]*$/.test(requested || '') ? requested : null
 
   // If already logged in, go to dashboard
   useEffect(() => {
@@ -79,7 +80,7 @@ export function LoginPage() {
                 <label className="text-xs font-semibold tracking-wide" style={{ color: 'var(--text-muted)' }}>Password</label>
                 <button type="button" className="text-xs hover:underline transition-opacity"
                   style={{ color: 'var(--gold)' }}
-                  onClick={() => toast('Password reset: contact admin@mingalarpetclinic.com')}>
+                  onClick={() => navigate('/forgot-password')}>
                   Forgot password?
                 </button>
               </div>
