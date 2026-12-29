@@ -8,12 +8,12 @@ import { parseCsv, downloadCsv } from '../../lib/csv'
 const PAGE = 15
 const local = iso => iso ? new Date(new Date(iso).getTime() + 6.5 * 3600e3).toISOString().slice(0, 16) : ''
 
-export default function Crud({ title, noun, table, where = {}, fields, filter, csv, prepare = v => v, rowAction }) {
+export default function Crud({ title, noun, table, where = {}, fields, filter, csv, prepare = v => v, rowAction, Layout = AdminLayout, order = 'created_at' }) {
   const [rows, setRows] = useState(null)
   const [refs, setRefs] = useState({})
   const [q, setQ] = useState('')
   const [pick, setPick] = useState('')
-  const [sort, setSort] = useState({ key: 'created_at', dir: -1 })
+  const [sort, setSort] = useState({ key: order, dir: -1 })
   const [page, setPage] = useState(0)
   const [form, setForm] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -21,7 +21,7 @@ export default function Crud({ title, noun, table, where = {}, fields, filter, c
   const load = useCallback(async () => {
     const { data, error } = await Object.entries(where).reduce((query, [k, v]) => query.eq(k, v), supabase.from(table).select('*'))
     if (error) toast.error(error.message)
-    setRows(data || [])
+    setRows((data || []).map(r => ({ ...r, ...Object.fromEntries(fields.filter(x => x.read).map(x => [x.key, x.read(r[x.key])])) })))
     const found = {}
     await Promise.all(fields.filter(f => f.ref).map(async f => {
       const { data: list } = await supabase.from(f.ref.table).select('*').order(f.ref.label)
@@ -61,7 +61,7 @@ export default function Crud({ title, noun, table, where = {}, fields, filter, c
     if (v === '' || v == null) return [f.key, f.fallback ?? null]
     if (f.type === 'number') v = Number(v)
     if (f.type === 'datetime') v = new Date(`${String(v).replace(' ', 'T').slice(0, 16)}:00+06:30`).toISOString()
-    return [f.key, v]
+    return [f.key, f.write ? f.write(v) : v]
   })) })
 
   const save = async e => {
@@ -122,7 +122,7 @@ export default function Crud({ title, noun, table, where = {}, fields, filter, c
   }
 
   return (
-    <AdminLayout title={title} subtitle={rows ? `${rows.length} records` : 'Loading…'}>
+    <Layout title={title} subtitle={rows ? `${rows.length} records` : 'Loading…'}>
       <div className="card flex flex-wrap gap-2 mb-4" style={{ padding: 12 }}>
         <input type="search" className="form-input sm:!w-64" placeholder="Search" aria-label="Search" value={q} onChange={e => { setQ(e.target.value); setPage(0) }} />
         {chosen && (
@@ -203,6 +203,6 @@ export default function Crud({ title, noun, table, where = {}, fields, filter, c
           </form>
         </div>
       )}
-    </AdminLayout>
+    </Layout>
   )
 }

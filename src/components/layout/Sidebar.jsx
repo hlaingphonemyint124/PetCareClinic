@@ -13,7 +13,7 @@ const NAV_BY_ROLE = {
     { section: 'My Pets', items: [
       { icon: '🐾', label: 'Pet Profiles', to: '/dashboard/owner/pets' },
       { icon: '📋', label: 'Medical Records', to: '/dashboard/owner/records' },
-      { icon: '💉', label: 'Vaccinations', to: '/dashboard/owner/vaccines', badge: '2', badgeColor: 'red' },
+      { icon: '💉', label: 'Vaccinations', to: '/dashboard/owner/vaccines' },
     ]},
     { section: 'Appointments', items: [
       { icon: '📅', label: 'My Appointments', to: '/dashboard/owner/appointments' },
@@ -24,7 +24,7 @@ const NAV_BY_ROLE = {
   vet: [
     { section: 'Vet Panel', items: [
       { icon: '🏠', label: 'Dashboard', to: '/dashboard/vet' },
-      { icon: '📅', label: 'My Schedule', to: '/dashboard/vet/schedule', badge: '8', badgeColor: 'green' },
+      { icon: '📅', label: 'My Schedule', to: '/dashboard/vet/schedule' },
       { icon: '🐾', label: 'Patients', to: '/dashboard/vet/patients' },
     ]},
     { section: 'Clinical', items: [
@@ -36,7 +36,7 @@ const NAV_BY_ROLE = {
   receptionist: [
     { section: 'Reception', items: [
       { icon: '🏠', label: 'Dashboard', to: '/dashboard/reception' },
-      { icon: '🚦', label: 'Live Queue', to: '/dashboard/reception/queue', badge: '5', badgeColor: 'amber' },
+      { icon: '🚦', label: 'Live Queue', to: '/dashboard/reception/queue' },
       { icon: '📅', label: 'Appointments', to: '/dashboard/reception/appointments' },
       { icon: '🚶', label: 'Walk-ins', to: '/dashboard/reception/walkins' },
     ]},
@@ -105,7 +105,7 @@ export default function Sidebar() {
         <img src={LOGO_URI} alt="Mingalar" className="w-10 h-10 object-contain flex-shrink-0" style={{filter:"drop-shadow(0 0 6px rgba(201,168,76,0.3))"}} />
         <div>
           <div className="font-display text-sm leading-none" style={{color:'#C9A84C'}}>Mingalar</div>
-          <div className="text-[10px] mt-0.5 font-medium" style={{ color: 'rgba(201,168,76,0.45)' }}>Pet Clinic</div>
+          <div className="text-[10px] mt-0.5 font-medium" style={{ color: 'var(--gold)' }}>Pet Clinic</div>
         </div>
       </div>
 
@@ -116,7 +116,7 @@ export default function Sidebar() {
         {navSections.map((section) => (
           <div key={section.section} className="mb-4">
             <div className="px-3 py-1 text-[9px] font-bold tracking-[0.18em] uppercase mb-1"
-              style={{ color: 'rgba(201,168,76,0.35)' }}>
+              style={{ color: 'var(--gold)' }}>
               {section.section}
             </div>
             {section.items.map((item) => (
@@ -172,7 +172,7 @@ export default function Sidebar() {
         </NavLink>
         <div className="flex items-center gap-1.5 px-2 mb-2.5">
           <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#C9A84C' }} />
-          <span className="text-[10px]" style={{ color: 'rgba(255,255,255,0.18)' }}>Online</span>
+          <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>Online</span>
         </div>
         <div className="flex items-center gap-2.5 p-2.5 rounded-xl hover:bg-[rgba(201,168,76,0.04)] transition-all duration-200 cursor-pointer"
           style={{ border: '1px solid rgba(201,168,76,0.08)' }}>
@@ -186,7 +186,7 @@ export default function Sidebar() {
           </div>
           <button onClick={() => { logout(); navigate('/') }}
             className="w-7 h-7 rounded-lg flex items-center justify-center transition-all duration-200 hover:bg-red/10"
-            style={{ color: 'rgba(255,255,255,0.15)' }}
+            style={{ color: 'var(--text-muted)' }}
             title="Sign out">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
