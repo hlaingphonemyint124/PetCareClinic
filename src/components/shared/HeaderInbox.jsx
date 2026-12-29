@@ -11,7 +11,7 @@ export default function HeaderInbox() {
   const { pathname } = useLocation()
   const load = useCallback(async () => {
     const [v, m] = await Promise.all([
-      supabase.from('appointments').select('id,service_name,appointment_date,pets(name)', { count: 'exact' }).eq('status', 'pending').order('created_at', { ascending: false }).limit(8),
+      supabase.from('appointments').select('id,service_name,appointment_date,pets(name:pet_name)', { count: 'exact' }).eq('status', 'pending').order('created_at', { ascending: false }).limit(8),
       supabase.from('contact_messages').select('id,name,subject', { count: 'exact' }).eq('is_read', false).order('created_at', { ascending: false }).limit(8),
     ])
     setData({ visits: v.data || [], mail: m.data || [], visitCount: v.count || 0, mailCount: m.count || 0, error: !!(v.error || m.error) })

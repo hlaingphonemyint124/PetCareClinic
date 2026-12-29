@@ -161,7 +161,7 @@ export function BookingPage() {
   const vet = vets.find(v => v.id === form.vet)
 
   useEffect(() => {
-    if (user) supabase.from('pets').select('id,name').eq('owner_id', user.id).then(({ data }) => setPets(data || []))
+    if (user) supabase.from('pets').select('id,name:pet_name').eq('owner_id', user.id).then(({ data }) => setPets(data || []))
   }, [user])
   const loadTaken = useCallback(async () => {
     if (!form.vet || !form.day) return setTaken([])
